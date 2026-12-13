@@ -1,3 +1,5 @@
+![Privacy Scanner by monokim](.github/assets/privacy-scanner.png)
+
 # Privacy Scanner
 
 See what’s on your network, review your computer’s privacy settings and find nearby Bluetooth devices from the terminal.
