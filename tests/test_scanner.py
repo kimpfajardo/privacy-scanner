@@ -1,9 +1,4 @@
-#!/usr/bin/env -S uv run --script
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["rich>=13", "netaddr>=1.2", "bleak>=0.22", "pyobjc-framework-CoreWLAN>=10; sys_platform == 'darwin'", "pillow>=10.1", "zeroconf>=0.154"]
-# ///
-"""Plain-assert checks for scanner.py helpers. Run: uv run test_scanner.py"""
+"""Plain-assert checks for scanner helpers. Run python -m tests.test_scanner."""
 import ipaddress
 import re
 import sys

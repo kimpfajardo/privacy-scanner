@@ -31,4 +31,4 @@ Repository = "https://github.com/kimpfajardo/privacy-scanner"
 privacy-scanner = "privacy_scanner.radar:cli"
 
 [tool.hatch.build.targets.sdist]
-include = ["privacy_scanner", "scanner.py", "test_*.py", "README.md", "GUIDE.md", "pyproject.toml"]
+include = ["privacy_scanner", "scanner.py", "tests", "README.md", "GUIDE.md", "pyproject.toml"]

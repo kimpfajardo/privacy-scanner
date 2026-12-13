@@ -1,4 +1,4 @@
-"""Synthetic host privacy facts. Run python -m unittest test_checks."""
+"""Synthetic host privacy facts. Run python -m unittest tests.test_checks."""
 import json
 import subprocess
 import unittest

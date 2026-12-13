@@ -1,10 +1,8 @@
-![Privacy Scanner by monokim](.github/assets/privacy-scanner.png)
+[![Privacy Scanner by monokim](https://raw.githubusercontent.com/kimpfajardo/privacy-scanner/main/.github/assets/privacy-scanner.png)](https://github.com/kimpfajardo)
 
 # Privacy Scanner
 
 See what’s on your network, review your computer’s privacy settings and find nearby Bluetooth devices from the terminal.
-
-By [monokim](https://github.com/kimpfajardo)
 
 ## Which devices work?
 
@@ -20,9 +18,7 @@ Run Privacy Scanner on a **Windows, macOS or Linux laptop or desktop**. Phones a
 
 ### 1. Install uv
 
-I chose [uv](https://docs.astral.sh/uv/getting-started/installation/) because it sets up Python and keeps the scanner’s packages separate from your other apps.
-
-Already have `uv`? Skip to step 2.
+[uv](https://docs.astral.sh/uv/getting-started/installation/) sets up Python for you. Already have it? [Skip to step 2](#2-install-or-update-privacy-scanner).
 
 **macOS or Linux** · Terminal
 

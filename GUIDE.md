@@ -4,14 +4,7 @@ See which devices are visible on your network, review privacy settings and follo
 
 ## Install
 
-After [installing uv](README.md#1-install-uv), open a new terminal or PowerShell window and run both commands.
-
-```sh
-uv tool install --python 3.12 --reinstall https://github.com/kimpfajardo/privacy-scanner/releases/download/v1.0.0/privacy_scanner-1.0.0-py3-none-any.whl
-privacy-scanner
-```
-
-If your shell cannot find the command, run `uv tool update-shell` and open a new terminal. The scanner uses Python 3.11 or newer. Run it as your usual user. Some checks may be unavailable due to local permissions.
+Follow the [installation steps](README.md#install-privacy-scanner), then run `privacy-scanner` as your usual user. The scanner needs Python 3.11 or newer. Some checks depend on [local permissions](#platform-setup).
 
 ## Choose a mode
 
