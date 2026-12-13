@@ -1,0 +1,50 @@
+name: Test Privacy Scanner
+on:
+  push:
+    branches: [main, "dev-only/**"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      - name: Build and install the wheel
+        shell: bash
+        run: |
+          uv build
+          uv pip install --system dist/*.whl
+      - name: Test the installed command outside the checkout
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          privacy-scanner --help
+          echo q | privacy-scanner
+      - name: Check the hosted runner's local adapter without scanning its network
+        if: runner.os != 'macOS'
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          from privacy_scanner.network import network_info
+          from privacy_scanner.checks import gather
+          adapter = network_info()
+          assert adapter, "No IPv4 adapter found"
+          assert gather(*adapter[:2])["ports"] is not None, "Could not read local TCP state"
+          PY
+      - name: Run offline tests
+        run: python -X utf8 -m unittest discover -v

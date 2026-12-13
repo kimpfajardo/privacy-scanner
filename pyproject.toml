@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "privacy-scanner"
+version = "1.0.0"
+license = "MIT"
+license-files = ["LICENSE"]
+description = "Review network devices and nearby Bluetooth signals on macOS, Windows and Linux"
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+]
+dependencies = [
+    "rich>=13",
+    "netaddr>=1.2",
+    "bleak>=0.22",
+    "pyobjc-framework-CoreWLAN>=10; sys_platform == 'darwin'",
+    "pillow>=10.1",
+    "zeroconf>=0.154",
+]
+
+[project.urls]
+Repository = "https://github.com/kimpfajardo/privacy-scanner"
+
+[project.scripts]
+privacy-scanner = "privacy_scanner.radar:cli"
+
+[tool.hatch.build.targets.sdist]
+include = ["privacy_scanner", "scanner.py", "test_*.py", "README.md", "GUIDE.md", "pyproject.toml"]
